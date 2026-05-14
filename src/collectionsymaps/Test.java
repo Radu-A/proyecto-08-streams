@@ -1,6 +1,7 @@
 package collectionsymaps;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.TreeSet;
@@ -9,9 +10,7 @@ public class Test {
 	
 	public static String[] devuelvePalabras(String cuento) {
 		return CuentaCuentos.cuentoLechera()
-				.replaceAll("\\.", "")
-				.replaceAll("\\,", "")
-				.replaceAll("\\n", "")
+				.replaceAll("[\\.\\,\n]", "")
 				.split("\\s");
 	}
 	
@@ -25,10 +24,8 @@ public class Test {
 	}
 	
 	public static void arrayListPalabras(String[] array) {
-		List<String> list = new ArrayList<>();
-		for (String palabra : array) {
-			list.add(palabra);
-		}
+		// List<String> list = new ArrayList<>(Arrays.asList(array));
+		List<String> list = Arrays.asList(array);
 		System.out.println("ArrayList de palabras\r\n"
 				+ "=================");
 		list.stream().forEach(palabra->System.out.printf("[" + palabra + "]"));
@@ -36,6 +33,7 @@ public class Test {
 	}
 	
 	public static void hashSetPalabras(String[] array) {
+		// HashSet<String> hashSet = new HashSet<>(Arrays.asList(array));
 		HashSet<String> hashSet = new HashSet<>();
 		for (String palabra : array) {
 			hashSet.add(palabra);
@@ -47,10 +45,7 @@ public class Test {
 	}
 	
 	public static void treeSetPalabras(String[] array) {
-		TreeSet<String> treeSet = new TreeSet<>();
-		for (String palabra : array) {
-			treeSet.add(palabra);
-		}
+		TreeSet<String> treeSet = new TreeSet<>(Arrays.asList(array));
 		System.out.println("TreeSet de palabras\n"
 				+ "===================");
 		treeSet.stream().forEach(palabra->System.out.printf("[" + palabra + "]"));
@@ -132,6 +127,7 @@ public class Test {
 		hashSetPalabras(array);
 		
 		treeSetPalabras(array);
+		/*
 		
 		mapConteoPalabras(array);
 		
@@ -139,6 +135,6 @@ public class Test {
 		
 		treeSetPalabrasOrdenadasInversas(array);
 		
-		treeSetPalabrasOrdenadasLongitud(array);
+		treeSetPalabrasOrdenadasLongitud(array);*/
 	}
 }
